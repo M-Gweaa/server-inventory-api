@@ -12,7 +12,7 @@ jobs:
     steps:
       - name : print welcom 
         run: echo "our first action " 
-      #- name : checkout repo from github 
-      #  uses: actions/checkout@v6.1.0
+      - name : checkout repo from github 
+        uses: actions/checkout@v6.1.0
       - name: list repo 
         run: ls -al 
