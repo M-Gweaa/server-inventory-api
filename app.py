@@ -28,8 +28,8 @@ APP_ENV = os.environ.get("APP_ENV", "local")
 app = FastAPI(title="Server Inventory API", version="1.0.0")
 
 servers = {
-    1: {"id": 1, "name": "web-00000001", "ip": "10.0.0.40", "env": "prod"},
-    2: {"id": 2, "name": "db-000000001", "ip": "10.0.0.21", "env": "prod"},
+    1: {"id": 1, "name": "web-01", "ip": "10.0.0.11", "env": "prod"},
+    2: {"id": 2, "name": "db-01", "ip": "10.0.0.21", "env": "prod"},
 }
 
 
@@ -103,4 +103,3 @@ if __name__ == "__main__":
 
     print(f"Starting Server Inventory API on {HOST}:{PORT} (env={APP_ENV})")
     uvicorn.run(app, host=HOST, port=PORT)
-
