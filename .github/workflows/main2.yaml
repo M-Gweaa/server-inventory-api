@@ -1,11 +1,13 @@
+name: second workflow
+
 on:
   push:
     branches: [main, 'release/**']
     paths-ignore: ['**.md']
 
   pull_request:
-    
-    types: [opened,synchronize]
+    branches: [main]
+    types: [opened]
 
 jobs:
   example-job:
