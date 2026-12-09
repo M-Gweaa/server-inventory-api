@@ -1,0 +1,6 @@
+on:
+  push:
+    branches:  [main,'release/**']
+    path paths-ignore: ['**.md']
+  pull_request: [main,types: [opened]] 
+  
