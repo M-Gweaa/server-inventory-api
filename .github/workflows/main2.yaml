@@ -1,23 +1,37 @@
-name: second workflow
-
+name: CI
+ 
 on:
   push:
-    branches: [main, 'release/**']
-    paths-ignore: ['**.md']
-
+    branches: [main]
   pull_request:
     branches: [main]
-    types: [opened]
-
+ 
 jobs:
-  example-job:
+  build:
     runs-on: ubuntu-latest
+ 
     steps:
-      - name: print welcome
-        run: echo "our first action"
-
-      - name: checkout repo from github
-        uses: actions/checkout@v6.1.0
-
-      - name: list repo
-        run: ls -al
+      - name: Check out code
+        uses: actions/checkout@v4
+ 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+ 
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+ 
+      - name: Check the app imports cleanly
+        run: python -c "import app"
+ 
+      - name: Smoke test /health
+        run: |
+          python app.py &
+          for i in $(seq 1 10); do
+            curl -sf http://localhost:8000/health && exit 0
+            sleep 1
+          done
+          echo "app never became healthy"
+          exit 1
